@@ -20,7 +20,8 @@ func TestLookAndSay(t *testing.T) {
 		if result := LookAndSay(test.test); result != test.expected {
 			t.Errorf(
 				"For %q, expected %q, got %q",
-				test.test, test.expected, result)
+				test.test, test.expected, result,
+			)
 		}
 	}
 }

@@ -42,7 +42,8 @@ func driver(t *testing.T, tests []fixture, n int) {
 			t.Errorf(
 				"Deliver(%q, %v): got %v; expected %v",
 				test.route, n,
-				answer, test.expected)
+				answer, test.expected,
+			)
 		}
 	}
 }

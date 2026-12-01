@@ -23,7 +23,8 @@ func parseEntry(source io.Reader) (ingredient, error) {
 	_, err := fmt.Fscanf(
 		source,
 		"%s capacity %d, durability %d, flavor %d, texture %d, calories %d\n",
-		&e.name, &e.capacity, &e.durability, &e.flavour, &e.texture, &e.calories)
+		&e.name, &e.capacity, &e.durability, &e.flavour, &e.texture, &e.calories,
+	)
 	if err == nil {
 		e.name = strings.TrimRight(e.name, ":")
 	}

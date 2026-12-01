@@ -19,7 +19,8 @@ func parseEntry(source io.Reader) (string, stats, error) {
 	_, err := fmt.Fscanf(
 		source,
 		"%s can fly %d km/s for %d seconds, but then must rest for %d seconds.\n",
-		&name, &speed, &duration, &rest)
+		&name, &speed, &duration, &rest,
+	)
 	return name, stats{speed: speed, duration: duration, rest: rest}, err
 }
 

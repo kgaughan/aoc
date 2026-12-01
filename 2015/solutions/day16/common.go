@@ -42,7 +42,8 @@ func parseEntry(source io.Reader) (int, map[string]int, error) {
 	_, err := fmt.Fscanf(
 		source,
 		"Sue %d: %s %d, %s %d, %s %d\n",
-		&sue, &p1, &v1, &p2, &v2, &p3, &v3)
+		&sue, &p1, &v1, &p2, &v2, &p3, &v3,
+	)
 	if err != nil {
 		return 0, nil, err
 	}

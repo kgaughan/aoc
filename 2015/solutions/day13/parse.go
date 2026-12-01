@@ -28,7 +28,8 @@ func parseEntry(source io.Reader) (pair, int, error) {
 	_, err := fmt.Fscanf(
 		source,
 		"%s would %s %d happiness units by sitting next to %s\n",
-		&person, &change, &happiness, &other)
+		&person, &change, &happiness, &other,
+	)
 	if err == nil && change == "lose" {
 		happiness *= -1
 	}

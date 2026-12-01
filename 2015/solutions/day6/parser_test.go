@@ -46,14 +46,16 @@ func TestParserHappyPath(t *testing.T) {
 				t.Errorf(
 					"Unexpected result in %q, cmd no. %v: expected %v, got %v",
 					test.script, i,
-					test.cmds[i], got)
+					test.cmds[i], got,
+				)
 			}
 			i++
 		})
 		if i != len(test.cmds) {
 			t.Errorf(
 				"Unexpected command count; expected %v, got %v",
-				len(test.cmds), i)
+				len(test.cmds), i,
+			)
 		}
 	}
 }

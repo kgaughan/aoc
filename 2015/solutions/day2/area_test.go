@@ -29,7 +29,8 @@ func driver(t *testing.T, tests []fixture, name string, f func(d dimensions) int
 			t.Errorf(
 				"%v(%v, %v, %v): got %v, expected %v",
 				name, test.d.l, test.d.w, test.d.h,
-				answer, test.expected)
+				answer, test.expected,
+			)
 		}
 	}
 }

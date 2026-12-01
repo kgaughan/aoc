@@ -37,7 +37,8 @@ func driver(t *testing.T, tests []fixture, fnName string, fn func(s string) bool
 		if answer := fn(test.s); answer != test.expected {
 			t.Errorf(
 				"%v(%q): got %v, expected %v",
-				fnName, test.s, answer, test.expected)
+				fnName, test.s, answer, test.expected,
+			)
 		}
 	}
 }

@@ -1,13 +1,13 @@
 package main
 
 import (
-	"bufio"
 	"cmp"
 	"fmt"
 	"log"
-	"os"
 	"slices"
 	"strconv"
+
+	"github.com/kgaughan/aoc/2026/common"
 )
 
 type pair struct {
@@ -15,15 +15,8 @@ type pair struct {
 }
 
 func main() {
-	f, err := os.Open("input.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer f.Close()
 	keys := make(map[int]int, 3000)
-	scanner := bufio.NewScanner(f)
-	for scanner.Scan() {
-		line := scanner.Text()
+	err := common.ReadLines("day1/input.txt", func(line string) {
 		if key, err := strconv.Atoi(line); err != nil {
 			log.Fatalf("cannot parse %q: %v", line, err)
 		} else if _, ok := keys[key]; ok {
@@ -31,8 +24,8 @@ func main() {
 		} else {
 			keys[key] = 1
 		}
-	}
-	if err := scanner.Err(); err != nil {
+	})
+	if err != nil {
 		log.Fatal(err)
 	}
 

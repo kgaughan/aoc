@@ -24,10 +24,12 @@ func main() {
 	// horizontal and vertical lines.
 	for x0 := 0; x0 < width-1; x0++ {
 		for y0 := 0; y0 < height-1; y0++ {
-			for offset := 1; offset+x0 < width && offset+y0 < height; offset++ {
-				x1, y1 := x0+offset, y0+offset
-				if grid[y0][x0] == tree && grid[y1][x1] == tree && grid[y1][x0] == tree && grid[y0][x1] == tree {
-					squares++
+			if grid[y0][x0] == tree {
+				for offset := 1; offset+x0 < width && offset+y0 < height; offset++ {
+					x1, y1 := x0+offset, y0+offset
+					if grid[y1][x1] == tree && grid[y1][x0] == tree && grid[y0][x1] == tree {
+						part1++
+					}
 				}
 			}
 		}

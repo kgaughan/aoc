@@ -20,3 +20,11 @@ func ReadLines(path string, cb func(line string)) error {
 	}
 	return nil
 }
+
+func ReadGrid(path string) ([][]byte, error) {
+	grid := make([][]byte, 0, 200)
+	err := ReadLines(path, func(line string) {
+		grid = append(grid, []byte(line))
+	})
+	return grid, err
+}
